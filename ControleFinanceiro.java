@@ -61,13 +61,17 @@ public class ControleFinanceiro {
                     double valorDespesa = scanner.nextDouble();
                     scanner.nextLine(); // Limpa o ENTER do teclado
 
-                    // Arrume 2: Faça duas validações antes de pagar:
-                        // 1) Se 'valorDespesa' <= 0, avise que o valor é inválido.
-                        // 2) Se 'valorDespesa' > 'saldo', avise que o saldo é insuficiente.
-                        // Senão (se estiver tudo certo):
-                        // - Subtraia 'valorDespesa' do 'saldo'
-                        // - Some 'valorDespesa' em 'totalDespesas'
-                        // - Adicione na lista: historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
+                    if (valorDespesa <= 0) {
+                        System.out.println("Erro! O valor da despesa é inválido.");
+                    } else if (valorDespesa > saldo) {
+                        System.out.println("Erro! Saldo insuficiente para pagar esta despesa.");
+                    } else {
+                        saldo -= valorDespesa;
+                        totalDespesas += valorDespesa;
+                        historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
+                        System.out.println("Despesa paga com sucesso! Saldo restante: R$ " + saldo);
+                    }
+                    break;
 
                     break;
 
