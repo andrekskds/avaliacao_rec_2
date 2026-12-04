@@ -16,6 +16,7 @@ public class ControleFinanceiro {
 
         int opcao = 0;
 
+
         while (opcao != 6) {
             // Limpa a tela e posiciona o cursor no topo antes de mostrar o menu
             System.out.print("\033[H\033[2J");
